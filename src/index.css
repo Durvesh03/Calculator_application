@@ -50,6 +50,35 @@
   }
 }
 
+:root {
+  /* Calculator — fixed dark theme only, no light variant */
+  --calc-surface-bg: #1e1e24;
+  --calc-display-bg: #111319;
+  --calc-display-text: #f5f5f7;
+
+  --calc-digit-bg: #3a3240;
+  --calc-digit-bg-hover: #4a4150;
+  --calc-digit-bg-active: #2c2633;
+  --calc-digit-text: #f2f2f2;
+
+  --calc-operator-bg: #7c3aed;
+  --calc-operator-bg-hover: #8644f7;
+  --calc-operator-bg-active: #6527c9;
+  --calc-operator-text: #ffffff;
+
+  --calc-clear-bg: #c2410c;
+  --calc-clear-bg-hover: #c8460c;
+  --calc-clear-bg-active: #9a3409;
+  --calc-clear-text: #ffffff;
+
+  --calc-equals-bg: #d97706;
+  --calc-equals-bg-hover: #ec8a16;
+  --calc-equals-bg-active: #c86e07;
+  --calc-equals-text: #161616;
+
+  --calc-focus-ring: #ffffff;
+}
+
 body {
   margin: 0;
 }

@@ -4,4 +4,11 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  esbuild: {
+    jsxInject: `import React from 'react'`,
+  },
+  test: {
+    environment: 'jsdom',
+    include: ['test_scripts/**/*.test.tsx'],
+  },
 })
