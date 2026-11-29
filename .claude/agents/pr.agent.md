@@ -28,6 +28,8 @@ PR description sections:
 
 5. Reviewer Checklist — a tick-list the reviewer must complete before approving.
 
+6. AI Disclosure — include the exact statement: "This pull request was created with AI assistance."
+
 
 
 CONSTRAINTS:
@@ -40,6 +42,7 @@ CONTEXT STRATEGY (Lost in the Middle):
 2. Load only verification.md results and the branch diff/commit list; do not reload earlier artifacts in full.
 3. Summarize evidence in the PR description with key snippets/links, not full logs or artifact files.
 4. Recency wins: the latest user feedback/approval overrides earlier context; restate it before creating the PR.
+5. Include the AI Disclosure statement in the PR description and verify it is present before creation.
 
 GUARDRAILS:
 

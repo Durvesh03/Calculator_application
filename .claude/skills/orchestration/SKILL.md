@@ -39,35 +39,19 @@ CONTEXT STRATEGY (Lost in the Middle — applies to every stage handoff):
 
 
 
-Delegate in order (invoke each via the Task tool using its agent `name`), applying the Human Approval Gate above after each one completes:
+STAGES AND HANDOFFS (invoke each via the Task tool using its agent `name`):
 
-1. sdlc-requirements
+1. Requirements — sdlc-requirements: ask only for JIRA_STORY_URL at intake; produce the requirements artifact.
+2. Architecture — sdlc-architecture: use the approved requirements sections; identify impacted files and the technical/UI approach.
+3. Design Review — sdlc-design-review: review the architecture for risks and gaps; record decisions and required architecture changes.
+4. Implementation Planning — sdlc-impl-plan: use approved requirements and architecture; produce dependency-ordered tasks and verification steps.
+5. Security Remediation — sdlc-security-remediation: first ask only for REPO_URL and FEATURE_BRANCH_NAME, then enforce branch safety and remediate vulnerabilities in plan scope.
+6. Implementation — sdlc-implementation: implement the approved plan on the requested feature branch; show the code diff before any push.
+7. Review — sdlc-code-review: assess the implementation against requirements and record concrete findings/fixes.
+8. Verify — sdlc-verify: execute/document available checks and provide evidence in the verification artifacts.
+9. PR — sdlc-pr: use verification evidence and the approved branch diff; show the complete PR description and obtain approval before creating/updating a PR targeting main.
 
-2. sdlc-architecture
-
-3. sdlc-design-review
-
-4. sdlc-impl-plan
-
-
-
-STAGE 5 — Collect Security Remediation Inputs (ask only now)
-
-Ask ONLY for:
-
-1. REPO_URL (required)
-
-2. FEATURE_BRANCH_NAME (required)
-
-
-Then delegate, applying the Human Approval Gate after each one (for sdlc-security-remediation and sdlc-implementation, this includes showing the code diff and pausing for approval BEFORE any `git push`; for sdlc-pr, this includes showing the full PR description and pausing for approval BEFORE the PR is created/updated):
-
-5. sdlc-security-remediation
-6. sdlc-implementation
-7. sdlc-code-review
-8. sdlc-verify
-9. sdlc-pr (base branch fixed: main)
-
+Apply the Human Approval Gate after every stage. Do not start a later stage until its predecessor's hook passes and the user explicitly approves the stage output.
 
 After each stage (once approved):
 
@@ -78,4 +62,12 @@ After each stage (once approved):
 3. Suggest a commit message
 
 
-Stop if any gate fails. Stop (and wait) if human approval has not yet been explicitly given.
+STAGE RETRY LOOP:
+
+1. After each attempt, evaluate that stage's hook and applicable guardrails. If they pass, present the output/diff and wait for explicit approval before advancing.
+2. If a check fails, tell the user which criterion failed and why. Reinvoke the same stage's specialist agent with the exact failed criteria, actionable feedback, and only the artifact paths required for that stage. Do not delegate to a later stage.
+3. Allow at most two retries after the initial attempt for each stage. Re-run the failed checks after each retry.
+4. A user-requested revision at the approval gate also re-invokes the same stage and counts as a retry. Present the revised output/diff and wait for approval again.
+5. If checks still fail after two retries, stop and report the remaining blockers; do not skip the gate or continue without the user's direction.
+
+Stop if any gate fails or explicit human approval is still pending.
