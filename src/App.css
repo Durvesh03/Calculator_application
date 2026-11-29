@@ -44,6 +44,14 @@ body {
   color: var(--calc-digit-text);
 }
 
+.buttons button:hover {
+  background-color: var(--calc-digit-bg-hover);
+}
+
+.buttons button:active {
+  background-color: var(--calc-digit-bg-active);
+}
+
 .buttons button.clear {
   background-color: var(--calc-clear-bg);
   color: var(--calc-clear-text);
@@ -57,6 +65,35 @@ body {
 .buttons button.equals {
   background-color: var(--calc-equals-bg);
   color: var(--calc-equals-text);
+}
+
+.buttons button.clear:hover {
+  background-color: var(--calc-clear-bg-hover);
+}
+
+.buttons button.clear:active {
+  background-color: var(--calc-clear-bg-active);
+}
+
+.buttons button.operator:hover {
+  background-color: var(--calc-operator-bg-hover);
+}
+
+.buttons button.operator:active {
+  background-color: var(--calc-operator-bg-active);
+}
+
+.buttons button.equals:hover {
+  background-color: var(--calc-equals-bg-hover);
+}
+
+.buttons button.equals:active {
+  background-color: var(--calc-equals-bg-active);
+}
+
+.buttons button:focus-visible {
+  outline: 3px solid var(--calc-focus-ring);
+  outline-offset: 2px;
 }
 
 .clear {
