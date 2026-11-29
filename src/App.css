@@ -12,7 +12,7 @@ body {
   width: 320px;
   margin: 100px auto;
   padding: 20px;
-  background: #222;
+  background: var(--calc-surface-bg);
   border-radius: 15px;
 }
 
@@ -20,8 +20,8 @@ body {
   height: 70px;
   margin-bottom: 15px;
   padding: 15px;
-  background: #111;
-  color: white;
+  background: var(--calc-display-bg);
+  color: var(--calc-display-text);
   font-size: 32px;
   text-align: right;
   border-radius: 8px;
@@ -34,16 +34,29 @@ body {
   gap: 10px;
 }
 
-button {
+.buttons button {
   height: 60px;
   border: none;
   border-radius: 8px;
   font-size: 22px;
   cursor: pointer;
+  background-color: var(--calc-digit-bg);
+  color: var(--calc-digit-text);
 }
 
-button:hover {
-  opacity: 0.8;
+.buttons button.clear {
+  background-color: var(--calc-clear-bg);
+  color: var(--calc-clear-text);
+}
+
+.buttons button.operator {
+  background-color: var(--calc-operator-bg);
+  color: var(--calc-operator-text);
+}
+
+.buttons button.equals {
+  background-color: var(--calc-equals-bg);
+  color: var(--calc-equals-text);
 }
 
 .clear {
