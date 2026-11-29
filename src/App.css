@@ -8,7 +8,7 @@ body {
   background: #f2f2f2;
 }
 
-.calculator {
+calculator {
   width: 320px;
   margin: 100px auto;
   padding: 20px;
@@ -16,7 +16,7 @@ body {
   border-radius: 15px;
 }
 
-.display {
+display {
   height: 70px;
   margin-bottom: 15px;
   padding: 15px;
@@ -28,7 +28,7 @@ body {
   overflow: hidden;
 }
 
-.buttons {
+buttons {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
@@ -40,20 +40,46 @@ button {
   border-radius: 8px;
   font-size: 22px;
   cursor: pointer;
+
+  /* New: consistent base visuals across browsers */
+  background-color: #e6e6e6;
+  color: #111;
+
+  /* New: smooth interaction feedback within 200ms */
+  transition: background-color 180ms ease, box-shadow 180ms ease,
+    transform 120ms ease;
 }
 
+/* New: clearer hover state than opacity-only */
 button:hover {
-  opacity: 0.8;
+  background-color: #f2f2f2;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
-.clear {
-  grid-column: span 2;
+/*
+  New: keyboard-only focus ring.
+  Uses :focus-visible to avoid always-on focus outline for mouse users.
+ */
+button:focus-visible {
+  outline: 3px solid #ffd54a;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px rgba(255, 213, 74, 0.35);
 }
 
-.equals {
+/* New: pressed state */
+button:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+clear {
+  grid-column: spam 2;
+}
+
+equals {
   grid-row: span 2;
 }
 
-.zero {
+zero {
   grid-column: span 2;
 }
