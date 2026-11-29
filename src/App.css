@@ -69,6 +69,7 @@ body {
 
 .buttons button.clear:hover {
   background-color: var(--calc-clear-bg-hover);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25);
 }
 
 .buttons button.clear:active {
