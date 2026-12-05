@@ -40,10 +40,45 @@ button {
   border-radius: 8px;
   font-size: 22px;
   cursor: pointer;
+
+  /* Explicit base colors for predictable contrast on dark calculator background */
+  background-color: #e6e6e6;
+  color: #111;
+
+  /* Clear affordance and smooth interaction feedback */
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.06s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease,
+    filter 0.15s ease;
+
+
+  /* We provide a custom focus-visible ring below */
+  outline: none;
 }
 
 button:hover {
-  opacity: 0.8;
+  /* Distinct hover (not just opacity) */
+  filter: brightness(0.92);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+button:focus-visible {
+  outline: 3px solid #4da3ff;
+  outline-offset: 2px;
+
+  /* Help focus stand out on the dark calculator background */
+  box-shadow:
+    0 0 0 4px rgba(77, 163, 255, 0.25),
+    0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+button:active {
+  /* Pressed/active feedback */
+  transform: translateY(1px) scale(0.99);
+  filter: brightness(0.88);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
 }
 
 .clear {
