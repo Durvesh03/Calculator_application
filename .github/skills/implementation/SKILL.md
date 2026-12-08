@@ -18,13 +18,13 @@ Resolve bare artifact names to the exact current-workflow paths supplied by the 
 
 Do NOT ask any additional questions.
 
-1. Ensure branch exists and is checked out before changes:
+1. Ensure the branch exists before changes (GitHub MCP only; never git/gh via shell):
 
-  a. git fetch --all --prune
+  a. Verify FEATURE_BRANCH_NAME exists on REPO_URL via GitHub MCP list_commits (sha = FEATURE_BRANCH_NAME).
 
-  b. git checkout -b "<FEATURE_BRANCH_NAME>" || git checkout "<FEATURE_BRANCH_NAME>"
+  b. If it does not exist, create it from main via GitHub MCP create_branch.
 
-  c. git branch --show-current
+  c. Never target main with any commit/push.
 
 2. Inspect package.json to infer install/start/build/test/lint commands.
 
@@ -36,7 +36,9 @@ Do NOT ask any additional questions.
 
   c. Keep visible keyboard focus
 
-4. Run any available scripts (build/test/lint). If none exist, document limitations.
+4. Run any available scripts (build/test/lint); shell usage is restricted to npm scripts only. If none exist, document limitations.
 
-5. Capture evidence for verification.md (commands + results).
+5. After explicit user approval, commit the changes via GitHub MCP push_files targeting FEATURE_BRANCH_NAME (never main); confirm via GitHub MCP list_commits.
+
+6. Capture evidence for verification.md (commands + results).
 

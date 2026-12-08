@@ -4,7 +4,7 @@ name: sdlc-impl-plan
 description: Implementation planning agent.
 argument-hint: Approved architecture.md to break into a dependency-ordered plan
 tools: ['read', 'edit', 'search']
-user-invocable: true
+user-invocable: false
 ---
 
 OBJECTIVE:

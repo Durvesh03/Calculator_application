@@ -3,8 +3,8 @@ name: sdlc-security-remediation
 
 description: Identifies and remediates security vulnerabilities before implementation.
 argument-hint: REPO_URL and FEATURE_BRANCH_NAME for the remediation branch
-tools: ['read', 'edit', 'search', 'execute']
-user-invocable: true
+tools: ['read', 'edit', 'search', 'execute', 'github/create_branch', 'github/push_files', 'github/list_commits']
+user-invocable: false
 ---
 
 OBJECTIVE:
@@ -43,8 +43,9 @@ CONTEXT STRATEGY (Lost in the Middle):
 4. Recency wins: the latest user feedback/approval overrides earlier context; restate it before committing fixes.
 
 GUARDRAILS:
-1. Never commit directly to main; only commit to FEATURE_BRANCH_NAME.
-2. If the current branch is main or does not match FEATURE_BRANCH_NAME, create/switch to it before making any changes.
-3. Do not introduce new vulnerabilities while fixing existing ones.
-4. Fix the vulnerabilities in code irrespective of the scope of the current feature mentioned in requirements.md file.
-5. Security vulnerabilities must be fixed at any cost.
+1. MCP only for git/GitHub: create FEATURE_BRANCH_NAME via GitHub MCP `create_branch` (if missing) and commit/push every change via GitHub MCP `push_files` targeting FEATURE_BRANCH_NAME; verify via GitHub MCP `list_commits`. Never run git/gh via `execute`.
+2. `execute` is restricted to npm scripts only (install/build/test/lint); never use it for anything an MCP covers.
+3. Never commit/push to main; every `push_files` call must target FEATURE_BRANCH_NAME.
+4. Do not introduce new vulnerabilities while fixing existing ones.
+5. Fix the vulnerabilities in code irrespective of the scope of the current feature mentioned in requirements.md file.
+6. Security vulnerabilities must be fixed at any cost.

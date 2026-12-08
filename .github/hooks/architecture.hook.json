@@ -1,20 +1,21 @@
 {
-  "name": "architecture-hook",
-  "gate": 2,
-  "stage": "Architecture",
-  "preCheck": {
-    "when": "before starting",
-    "checks": [
-      "Apply the Artifact naming and handoff policy in copilot-instructions.md; artifact names denote exact current-workflow paths, not root filenames",
-      "requirements.md exists and Gate 1 passed"
-    ]
-  },
-  "postCheck": {
-    "when": "before moving to Design Review",
-    "checks": [
-      "Every generated artifact exists in Artifacts/ as <artifact-name>_<ddMMYYYYhhmm>.md; exact paths returned for approval and handoff, with assigned paths retained for revisions",
-      "architecture.md identifies impacted components/files",
-      "Includes approach for styling/structure and a11y considerations for UI work"
-    ]
-  }
+	"version": 1,
+	"hooks": {
+		"userPromptSubmitted": [
+			{
+				"type": "command",
+				"bash": "echo 'GATE 2 (Architecture) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in copilot-instructions.md; artifact names denote exact current-workflow paths, not root filenames. (2) requirements.md exists and Gate 1 passed.'",
+				"powershell": "Write-Output 'GATE 2 (Architecture) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in copilot-instructions.md; artifact names denote exact current-workflow paths, not root filenames. (2) requirements.md exists and Gate 1 passed.'",
+				"timeoutSec": 10
+			}
+		],
+		"agentStop": [
+			{
+				"type": "command",
+				"bash": "echo 'GATE 2 (Architecture) POST-CHECK - before moving to Design Review: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) architecture.md identifies impacted components/files. (3) Includes approach for styling/structure and a11y considerations for UI work.'",
+				"powershell": "Write-Output 'GATE 2 (Architecture) POST-CHECK - before moving to Design Review: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) architecture.md identifies impacted components/files. (3) Includes approach for styling/structure and a11y considerations for UI work.'",
+				"timeoutSec": 10
+			}
+		]
+	}
 }

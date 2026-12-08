@@ -1,20 +1,21 @@
 {
-  "name": "requirements-hook",
-  "gate": 1,
-  "stage": "Requirements",
-  "preCheck": {
-    "when": "before starting",
-    "checks": [
-      "Apply the Artifact naming and handoff policy in copilot-instructions.md; artifact names denote exact current-workflow paths, not root filenames",
-      "JIRA_STORY_URL provided by user"
-    ]
-  },
-  "postCheck": {
-    "when": "before moving to Architecture",
-    "checks": [
-      "Every generated artifact exists in Artifacts/ as <artifact-name>_<ddMMYYYYhhmm>.md; exact paths returned for approval and handoff, with assigned paths retained for revisions",
-      "requirements.md includes: scope, FR/NFR, acceptance criteria",
-      "Open questions resolved or explicitly deferred"
-    ]
-  }
+	"version": 1,
+	"hooks": {
+		"userPromptSubmitted": [
+			{
+				"type": "command",
+				"bash": "echo 'GATE 1 (Requirements) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in copilot-instructions.md; artifact names denote exact current-workflow paths, not root filenames. (2) JIRA_STORY_URL provided by user; fetch the story via Atlassian MCP getJiraIssue only, never via shell or generic web fetch.'",
+				"powershell": "Write-Output 'GATE 1 (Requirements) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in copilot-instructions.md; artifact names denote exact current-workflow paths, not root filenames. (2) JIRA_STORY_URL provided by user; fetch the story via Atlassian MCP getJiraIssue only, never via shell or generic web fetch.'",
+				"timeoutSec": 10
+			}
+		],
+		"agentStop": [
+			{
+				"type": "command",
+				"bash": "echo 'GATE 1 (Requirements) POST-CHECK - before moving to Architecture: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) requirements.md includes scope, FR/NFR, acceptance criteria. (3) Open questions resolved or explicitly deferred.'",
+				"powershell": "Write-Output 'GATE 1 (Requirements) POST-CHECK - before moving to Architecture: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) requirements.md includes scope, FR/NFR, acceptance criteria. (3) Open questions resolved or explicitly deferred.'",
+				"timeoutSec": 10
+			}
+		]
+	}
 }

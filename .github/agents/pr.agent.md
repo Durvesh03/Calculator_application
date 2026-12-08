@@ -3,8 +3,8 @@ name: sdlc-pr
 
 description: Creates pull request.
 argument-hint: FEATURE_BRANCH_NAME to open a PR from (target branch is main)
-tools: ['read', 'search', 'execute']
-user-invocable: true
+tools: ['read', 'edit', 'github/create_pull_request', 'github/list_commits']
+user-invocable: false
 ---
 
 
@@ -49,4 +49,5 @@ GUARDRAILS:
 
 1. PR must target main only; never open a PR against another branch.
 2. Never force-push or merge the PR automatically; only create it.
+3. MCP only: create the PR via GitHub MCP `create_pull_request` and gather the branch commit list via GitHub MCP `list_commits`; never use shell/git/gh commands.
 

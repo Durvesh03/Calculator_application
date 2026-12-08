@@ -43,7 +43,7 @@ Human Approval Policy (MANDATORY):
 
 1. Before advancing past ANY stage, the orchestrator must show the user the full content/diff of any file created or updated in that stage, any commit(s) about to be pushed, and/or any PR about to be created/updated.
 
-2. The orchestrator must explicitly ask for approval and WAIT; it must never invoke the next subagent, run `git push`, or create/update a PR without explicit user approval of that stage's output.
+2. The orchestrator must explicitly ask for approval and WAIT; it must never invoke the next subagent, push commits (via GitHub MCP `push_files`), or create/update a PR without explicit user approval of that stage's output.
 
 3. If the user requests changes, the same subagent is re-invoked with the feedback and the approval step repeats until approved.
 
@@ -55,13 +55,27 @@ Guardrail Enforcement (MANDATORY):
 
 1. Guardrails must be verified with explicit commands/checks, not left to agent judgement alone:
 
-   - Branch safety: `git branch --show-current` must equal FEATURE_BRANCH_NAME and never `main`, checked before any file/code edit and before every commit.
-   - No direct commits to main: `git log origin/main..HEAD` must be empty before any push targets `main`.
+   - Branch safety: FEATURE_BRANCH_NAME must exist (created from main via GitHub MCP `create_branch` if missing) and every commit must be pushed via GitHub MCP `push_files` targeting FEATURE_BRANCH_NAME and never `main`, verified via GitHub MCP `list_commits` before any file/code edit is committed.
+   - No direct commits to main: never call GitHub MCP `push_files`/`create_or_update_file` with branch `main`; confirm via GitHub MCP `list_commits` on `main` that this workflow added no commits there.
    - Secret scan: search diffs for `api[_-]?key|secret|password|token|BEGIN (RSA|PRIVATE) KEY` (case-insensitive) before every commit, in Security Remediation, Implementation, and PR.
    - Dependency guardrail: diff `package.json`/lockfiles; any new dependency requires explicit user approval in that stage's approval step.
    - Scope guardrail: each stage only edits files listed as "impacted" in architecture.md/impl-plan.md; out-of-scope edits require a documented reason in the stage artifact.
 
 2. A guardrail FAIL blocks the stage gate exactly like a hook POST-CHECK failure.
+
+
+
+MCP Tooling Policy (MANDATORY):
+
+1. Whenever an MCP server covers an operation, agents must use that MCP exclusively — never Bash/shell equivalents:
+
+   - Jira: Atlassian MCP (`mcp__atlassian__getJiraIssue`) for reading stories.
+   - Git/GitHub: GitHub MCP (`mcp__github__create_branch`, `mcp__github__push_files`, `mcp__github__list_commits`, `mcp__github__create_pull_request`, `mcp__github__list_pull_requests`, `mcp__github__search_pull_requests`, `mcp__github__get_pull_request_files`, `mcp__github__create_pull_request_review`) for branches, commits/pushes, PRs, and PR reviews. No `git`/`gh` shell commands anywhere in the pipeline.
+   - Browser/UI testing: Playwright MCP (`mcp__playwright`) browser tools for all UI interaction and evidence.
+
+2. The Bash tool is allowed ONLY in sdlc-security-remediation, sdlc-implementation, and sdlc-verify, and ONLY for npm scripts (install/build/test/lint/dev server). All other agents have no shell access.
+
+3. Each `.agent.md` file lists only the tools its stage requires; do not add tools a stage does not need.
 
 
 
@@ -103,19 +117,19 @@ Branching rule (MANDATORY):
 
 1. Use FEATURE_BRANCH_NAME exactly as provided by the user.
 
-2. Create/switch to FEATURE_BRANCH_NAME before any code changes.
+2. Ensure FEATURE_BRANCH_NAME exists (create it from main via GitHub MCP `create_branch`) before any code changes are committed.
 
-3. If branch exists, switch to it.
+3. If the branch exists, use it as-is; every commit is pushed to it via GitHub MCP `push_files`.
 
 4. Never commit directly to main.
 
-5. The Security Remediation stage is responsible for enforcing this rule first: if the current branch is main or does not match FEATURE_BRANCH_NAME, it must create/switch to FEATURE_BRANCH_NAME before scanning or fixing anything.
+5. The Security Remediation stage is responsible for enforcing this rule first: if FEATURE_BRANCH_NAME does not exist, it must create it via GitHub MCP `create_branch` before scanning or fixing anything, and every subsequent push must target FEATURE_BRANCH_NAME.
 
 
 
 Stage Gates (Hooks):
 
-Each gate's PRE/POST checks are also captured as a standalone gate-check file under `.claude/hooks/<stage>.hook.json`. These are plain documentation gate-checks (not Claude Code's native tool-event hooks) — agents must read the matching file before starting a stage and before advancing to the next one. Resolve all artifact names in checks using the current workflow's exact paths under the Artifact naming and handoff policy. Every gate-check's POST-CHECK implicitly also requires the applicable guardrail checks above passed.
+Each gate's PRE/POST checks are also captured as a standalone gate-check file under `.claude/hooks/<stage>.hook.json`. Every gate-check file uses the valid hooks format (`{"version": 1, "hooks": {...}}`, mirroring `.github/hooks/test.hooks.json`): the gate PRE-CHECK checklist is carried in the `userPromptSubmitted` command text and the POST-CHECK checklist in the `agentStop` command text. Agents must read the matching file before starting a stage and before advancing to the next one, treating the embedded checklists as the gate criteria. Resolve all artifact names in checks using the current workflow's exact paths under the Artifact naming and handoff policy. Every gate-check's POST-CHECK implicitly also requires the applicable guardrail checks above passed.
 
 Gate 1 — Requirements Complete
 
@@ -151,7 +165,7 @@ Gate 4 — Plan Approved
 
 Gate 5 — Security Remediation Complete
 
-1. FEATURE_BRANCH_NAME checked out (created if it did not exist; never main)
+1. FEATURE_BRANCH_NAME exists (created from main via GitHub MCP `create_branch` if it did not exist; never main) and all fixes pushed to it via GitHub MCP `push_files`
 
 2. security-remediation.md documents vulnerabilities found and fixes applied
 

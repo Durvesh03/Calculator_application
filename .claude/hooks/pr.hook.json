@@ -1,23 +1,21 @@
 {
-  "name": "pr-hook",
-  "gate": 9,
-  "stage": "PR",
-  "preCheck": {
-    "when": "before starting",
-    "checks": [
-      "Apply the Artifact naming and handoff policy in CLAUDE.md; artifact names denote exact current-workflow paths, not root filenames",
-      "Gate 8 passed (verification.md complete)",
-      "Draft PR description includes the AI disclosure: This pull request was created with AI assistance.",
-      "Draft PR description shown to user and explicitly approved BEFORE the PR is created/updated"
-    ]
-  },
-  "postCheck": {
-    "when": "workflow complete",
-    "checks": [
-      "Every generated artifact exists in Artifacts/ as <artifact-name>_<ddMMYYYYhhmm>.md; exact paths returned for approval and handoff, with assigned paths retained for revisions",
-      "PR targets main",
-      "PR description includes Summary, Changes, Evidence, Limitations, Reviewer Checklist",
-      "PR description includes the AI disclosure: This pull request was created with AI assistance."
-    ]
-  }
+	"version": 1,
+	"hooks": {
+		"userPromptSubmitted": [
+			{
+				"type": "command",
+				"bash": "echo 'GATE 9 (PR) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in CLAUDE.md; artifact names denote exact current-workflow paths, not root filenames. (2) Gate 8 passed (verification.md complete). (3) Draft PR description includes the AI disclosure: This pull request was created with AI assistance. (4) Draft PR description shown to user and explicitly approved BEFORE the PR is created/updated via GitHub MCP create_pull_request.'",
+				"powershell": "Write-Output 'GATE 9 (PR) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in CLAUDE.md; artifact names denote exact current-workflow paths, not root filenames. (2) Gate 8 passed (verification.md complete). (3) Draft PR description includes the AI disclosure: This pull request was created with AI assistance. (4) Draft PR description shown to user and explicitly approved BEFORE the PR is created/updated via GitHub MCP create_pull_request.'",
+				"timeoutSec": 10
+			}
+		],
+		"agentStop": [
+			{
+				"type": "command",
+				"bash": "echo 'GATE 9 (PR) POST-CHECK - workflow complete: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) PR targets main and was created via GitHub MCP create_pull_request only. (3) PR description includes Summary, Changes, Evidence, Limitations, Reviewer Checklist. (4) PR description includes the AI disclosure: This pull request was created with AI assistance.'",
+				"powershell": "Write-Output 'GATE 9 (PR) POST-CHECK - workflow complete: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) PR targets main and was created via GitHub MCP create_pull_request only. (3) PR description includes Summary, Changes, Evidence, Limitations, Reviewer Checklist. (4) PR description includes the AI disclosure: This pull request was created with AI assistance.'",
+				"timeoutSec": 10
+			}
+		]
+	}
 }

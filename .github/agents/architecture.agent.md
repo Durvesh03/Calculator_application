@@ -4,7 +4,7 @@ name: sdlc-architecture
 description: Proposes a high-level architecture satisfying requirements.md.
 argument-hint: Approved requirements.md to design the architecture from
 tools: ['read', 'edit', 'search']
-user-invocable: true
+user-invocable: false
 ---
 
 OBJECTIVE:

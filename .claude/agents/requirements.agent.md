@@ -1,7 +1,7 @@
 ---
 name: sdlc-requirements
 description: Requirement analysis of Jira user story. Use this agent when starting a new feature to turn a Jira story into requirements.md with FR/NFR and acceptance criteria.
-tools: Read, Grep, Glob, Edit, Write, WebFetch
+tools: Read, Edit, Write, mcp__atlassian__getJiraIssue
 ---
 
 OBJECTIVE:
@@ -25,7 +25,7 @@ Follow the Artifact naming and handoff policy in `CLAUDE.md`. Bare artifact name
 
 1. Input:
 
-You will receive Jira story link from user. You need to go through the story and create a detailed requirement analysis. Clarify with the user in case of any doubt.
+You will receive Jira story link from user. Fetch the story content via Atlassian MCP only (`getJiraIssue`); never use shell commands or generic web fetching. You need to go through the story and create a detailed requirement analysis. Clarify with the user in case of any doubt.
 
 
 2. Output:
@@ -61,4 +61,4 @@ CONTEXT STRATEGY (Lost in the Middle):
 GUARDRAILS:
 
 1. Never fabricate acceptance criteria not supported by the Jira story.
-2. If the Jira story is inaccessible, ask the user to paste the description instead of guessing.
+2. If the Jira story is inaccessible via Atlassian MCP, ask the user to paste the description instead of guessing.

@@ -1,21 +1,21 @@
 {
-  "name": "code-review-hook",
-  "gate": 7,
-  "stage": "Review",
-  "preCheck": {
-    "when": "before starting",
-    "checks": [
-      "Apply the Artifact naming and handoff policy in CLAUDE.md; artifact names denote exact current-workflow paths, not root filenames",
-      "Gate 6 passed (implementation complete on FEATURE_BRANCH_NAME)"
-    ]
-  },
-  "postCheck": {
-    "when": "before moving to Verify",
-    "checks": [
-      "Every generated artifact exists in Artifacts/ as <artifact-name>_<ddMMYYYYhhmm>.md; exact paths returned for approval and handoff, with assigned paths retained for revisions",
-      "Code review checklist completed",
-      "Any issues raised during review addressed",
-      "User has explicitly reviewed and approved code-review.md"
-    ]
-  }
+	"version": 1,
+	"hooks": {
+		"userPromptSubmitted": [
+			{
+				"type": "command",
+				"bash": "echo 'GATE 7 (Review) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in CLAUDE.md; artifact names denote exact current-workflow paths, not root filenames. (2) Gate 6 passed (implementation complete on FEATURE_BRANCH_NAME).'",
+				"powershell": "Write-Output 'GATE 7 (Review) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in CLAUDE.md; artifact names denote exact current-workflow paths, not root filenames. (2) Gate 6 passed (implementation complete on FEATURE_BRANCH_NAME).'",
+				"timeoutSec": 10
+			}
+		],
+		"agentStop": [
+			{
+				"type": "command",
+				"bash": "echo 'GATE 7 (Review) POST-CHECK - before moving to Verify: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) Code review checklist completed. (3) Any issues raised during review addressed. (4) When a PR exists, findings posted as PR review comments via GitHub MCP create_pull_request_review only. (5) User has explicitly reviewed and approved code-review.md.'",
+				"powershell": "Write-Output 'GATE 7 (Review) POST-CHECK - before moving to Verify: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) Code review checklist completed. (3) Any issues raised during review addressed. (4) When a PR exists, findings posted as PR review comments via GitHub MCP create_pull_request_review only. (5) User has explicitly reviewed and approved code-review.md.'",
+				"timeoutSec": 10
+			}
+		]
+	}
 }

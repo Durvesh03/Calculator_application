@@ -16,17 +16,13 @@ Resolve bare artifact names to the exact current-workflow paths supplied by the 
 
 Do NOT ask any additional questions.
 
-1. Ensure correct branch before any changes:
+1. Ensure the correct branch exists before any changes (GitHub MCP only; never git/gh via shell):
 
-  a. git fetch --all --prune
+  a. Verify FEATURE_BRANCH_NAME exists on REPO_URL via GitHub MCP list_commits (sha = FEATURE_BRANCH_NAME).
 
-  b. git branch --show-current
+  b. If it does not exist, create it from main via GitHub MCP create_branch.
 
-  c. If the current branch is "main" or does not equal FEATURE_BRANCH_NAME:
-
-    git checkout -b "<FEATURE_BRANCH_NAME>" || git checkout "<FEATURE_BRANCH_NAME>"
-
-  d. Confirm: git branch --show-current
+  c. Never target main with any commit/push.
 
 2. Scan the files impacted by impl-plan.md scope for common vulnerability patterns (OWASP Top 10 / CWE), including:
 
@@ -47,4 +43,6 @@ Do NOT ask any additional questions.
   - Fix applied
   - Verification (how it was confirmed fixed)
 
-5. Run any available lint/test scripts to confirm no regressions.
+5. Run any available lint/test scripts to confirm no regressions (Bash usage restricted to npm scripts only).
+
+6. After explicit user approval, commit the fixes via GitHub MCP push_files targeting FEATURE_BRANCH_NAME (never main); confirm via GitHub MCP list_commits.

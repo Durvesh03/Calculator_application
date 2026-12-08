@@ -1,19 +1,21 @@
 {
-  "name": "verify-hook",
-  "gate": 8,
-  "stage": "Verify",
-  "preCheck": {
-    "when": "before starting",
-    "checks": [
-      "Apply the Artifact naming and handoff policy in copilot-instructions.md; artifact names denote exact current-workflow paths, not root filenames",
-      "Gate 7 passed (review issues addressed)"
-    ]
-  },
-  "postCheck": {
-    "when": "before moving to PR",
-    "checks": [
-      "Every generated artifact exists in Artifacts/ as <artifact-name>_<ddMMYYYYhhmm>.md; exact paths returned for approval and handoff, with assigned paths retained for revisions",
-      "verification.md includes evidence (commands + outputs and/or manual checklist)"
-    ]
-  }
+	"version": 1,
+	"hooks": {
+		"userPromptSubmitted": [
+			{
+				"type": "command",
+				"bash": "echo 'GATE 8 (Verify) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in copilot-instructions.md; artifact names denote exact current-workflow paths, not root filenames. (2) Gate 7 passed (review issues addressed).'",
+				"powershell": "Write-Output 'GATE 8 (Verify) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in copilot-instructions.md; artifact names denote exact current-workflow paths, not root filenames. (2) Gate 7 passed (review issues addressed).'",
+				"timeoutSec": 10
+			}
+		],
+		"agentStop": [
+			{
+				"type": "command",
+				"bash": "echo 'GATE 8 (Verify) POST-CHECK - before moving to PR: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) verification.md includes evidence (commands plus outputs and/or manual checklist). (3) UI test cases executed via Playwright MCP with snapshot evidence; execute used for npm scripts only.'",
+				"powershell": "Write-Output 'GATE 8 (Verify) POST-CHECK - before moving to PR: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) verification.md includes evidence (commands plus outputs and/or manual checklist). (3) UI test cases executed via Playwright MCP with snapshot evidence; execute used for npm scripts only.'",
+				"timeoutSec": 10
+			}
+		]
+	}
 }

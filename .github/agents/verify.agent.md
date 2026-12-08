@@ -4,7 +4,7 @@ name: sdlc-verify
 description: Implements code changes per impl-plan.md.
 argument-hint: Changes/branch to verify; evidence is written to verification.md
 tools: ['read', 'edit', 'search', 'execute', 'playwright/*']
-user-invocable: true
+user-invocable: false
 ---
 
 
@@ -54,3 +54,4 @@ GUARDRAILS:
 1. Never report a check as passed without actual command output or Playwright MCP snapshot evidence.
 2. Do not silently skip failing checks or test cases; record them under remaining limitations.
 3. Execute test cases exactly as scripted in the assigned unit-tests and integration-tests artifact paths; do not alter Expected values to force a PASS.
+4. `execute` is restricted to npm scripts only (install/build/lint/dev server); all browser/UI interaction goes through Playwright MCP, and no git/gh or other shell usage is allowed.

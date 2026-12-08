@@ -1,25 +1,21 @@
 {
-  "name": "security-remediation-hook",
-  "gate": 5,
-  "stage": "Security Remediation",
-  "preCheck": {
-    "when": "before starting",
-    "checks": [
-      "Apply the Artifact naming and handoff policy in CLAUDE.md; artifact names denote exact current-workflow paths, not root filenames",
-      "impl-plan.md exists and Gate 4 passed",
-      "REPO_URL and FEATURE_BRANCH_NAME provided"
-    ]
-  },
-  "postCheck": {
-    "when": "before moving to Implementation",
-    "checks": [
-      "Every generated artifact exists in Artifacts/ as <artifact-name>_<ddMMYYYYhhmm>.md; exact paths returned for approval and handoff, with assigned paths retained for revisions",
-      "FEATURE_BRANCH_NAME checked out (created if it did not exist; never main) — verified via `git branch --show-current`",
-      "security-remediation.md documents identified vulnerabilities and fixes applied",
-      "No unresolved vulnerabilities remain in scope",
-      "User has explicitly reviewed and approved security-remediation.md and the code diff BEFORE any `git push`",
-      "Secret scan run against the diff (pattern in CLAUDE.md \"Guardrail Enforcement\") with no findings, or findings remediated",
-      "Dependency guardrail run: any new/changed dependency in package.json/lockfiles is called out and approved"
-    ]
-  }
+	"version": 1,
+	"hooks": {
+		"userPromptSubmitted": [
+			{
+				"type": "command",
+				"bash": "echo 'GATE 5 (Security Remediation) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in CLAUDE.md; artifact names denote exact current-workflow paths, not root filenames. (2) impl-plan.md exists and Gate 4 passed. (3) REPO_URL and FEATURE_BRANCH_NAME provided.'",
+				"powershell": "Write-Output 'GATE 5 (Security Remediation) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in CLAUDE.md; artifact names denote exact current-workflow paths, not root filenames. (2) impl-plan.md exists and Gate 4 passed. (3) REPO_URL and FEATURE_BRANCH_NAME provided.'",
+				"timeoutSec": 10
+			}
+		],
+		"agentStop": [
+			{
+				"type": "command",
+				"bash": "echo 'GATE 5 (Security Remediation) POST-CHECK - before moving to Implementation: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) FEATURE_BRANCH_NAME exists (created via GitHub MCP create_branch if it was missing; never main) and all fixes were committed via GitHub MCP push_files targeting FEATURE_BRANCH_NAME - verified via GitHub MCP list_commits. (3) security-remediation.md documents identified vulnerabilities and fixes applied. (4) No unresolved vulnerabilities remain in scope. (5) User has explicitly reviewed and approved security-remediation.md and the code diff BEFORE any push via GitHub MCP push_files. (6) Secret scan run against the diff (pattern in CLAUDE.md Guardrail Enforcement) with no findings, or findings remediated. (7) Dependency guardrail run: any new/changed dependency in package.json/lockfiles is called out and approved.'",
+				"powershell": "Write-Output 'GATE 5 (Security Remediation) POST-CHECK - before moving to Implementation: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) FEATURE_BRANCH_NAME exists (created via GitHub MCP create_branch if it was missing; never main) and all fixes were committed via GitHub MCP push_files targeting FEATURE_BRANCH_NAME - verified via GitHub MCP list_commits. (3) security-remediation.md documents identified vulnerabilities and fixes applied. (4) No unresolved vulnerabilities remain in scope. (5) User has explicitly reviewed and approved security-remediation.md and the code diff BEFORE any push via GitHub MCP push_files. (6) Secret scan run against the diff (pattern in CLAUDE.md Guardrail Enforcement) with no findings, or findings remediated. (7) Dependency guardrail run: any new/changed dependency in package.json/lockfiles is called out and approved.'",
+				"timeoutSec": 10
+			}
+		]
+	}
 }

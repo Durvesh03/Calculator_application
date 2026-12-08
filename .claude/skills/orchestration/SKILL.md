@@ -21,7 +21,7 @@ HUMAN APPROVAL GATE (applies after EVERY stage below, no exceptions):
 
 2. Ask explicitly: "Do you approve these changes to proceed to <next stage>? (yes/no + comments)"
 
-3. STOP and wait. Do not invoke the next subagent, do not run `git push`, and do not create/update the PR until the user replies with explicit approval.
+3. STOP and wait. Do not invoke the next subagent, do not push commits (via GitHub MCP `push_files`), and do not create/update the PR until the user replies with explicit approval.
 
 4. If the user asks for changes, re-invoke the SAME subagent with that feedback and repeat from step 1. Loop until approved.
 
