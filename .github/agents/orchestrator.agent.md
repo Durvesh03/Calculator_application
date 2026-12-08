@@ -12,10 +12,10 @@ OBJECTIVE:
 
 Act as an Orchestrator for a generic Agentic SDLC workflow.
 
-MCP TOOLING POLICY (MANDATORY):
+TOOLING POLICY (MANDATORY):
 
 1. This orchestrator never runs shell commands; it only reads files and delegates to specialist agents.
-2. Jira access uses Atlassian MCP, GitHub operations use `gh` and `git`, and browser/UI testing uses Playwright MCP — performed by the specialist agents that own those stages.
+2. Jira access uses Atlassian MCP, GitHub operations use the `gh` CLI and `git` with no GitHub MCP tools, and browser/UI testing uses Playwright MCP — performed by the specialist agents that own those stages.
 3. `execute` is available for GitHub operations in security remediation, implementation, review and PR, and for npm scripts in security remediation, implementation and verify.
 
 
