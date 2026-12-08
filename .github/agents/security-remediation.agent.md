@@ -3,7 +3,7 @@ name: sdlc-security-remediation
 
 description: Identifies and remediates security vulnerabilities before implementation.
 argument-hint: REPO_URL and FEATURE_BRANCH_NAME for the remediation branch
-tools: ['read', 'edit', 'search', 'execute', 'github/create_branch', 'github/push_files', 'github/list_commits']
+tools: [execute, read, edit, search]
 user-invocable: false
 ---
 
@@ -43,9 +43,9 @@ CONTEXT STRATEGY (Lost in the Middle):
 4. Recency wins: the latest user feedback/approval overrides earlier context; restate it before committing fixes.
 
 GUARDRAILS:
-1. MCP only for git/GitHub: create FEATURE_BRANCH_NAME via GitHub MCP `create_branch` (if missing) and commit/push every change via GitHub MCP `push_files` targeting FEATURE_BRANCH_NAME; verify via GitHub MCP `list_commits`. Never run git/gh via `execute`.
-2. `execute` is restricted to npm scripts only (install/build/test/lint); never use it for anything an MCP covers.
-3. Never commit/push to main; every `push_files` call must target FEATURE_BRANCH_NAME.
+1. Use `gh` to verify or create FEATURE_BRANCH_NAME and inspect remote commits; use `git` to commit and push approved changes, following the branching and authentication rules in copilot-instructions.md.
+2. `execute` is restricted to `gh`/`git` operations and npm scripts (install/build/test/lint).
+3. Never commit/push to main; every push must target FEATURE_BRANCH_NAME.
 4. Do not introduce new vulnerabilities while fixing existing ones.
 5. Fix the vulnerabilities in code irrespective of the scope of the current feature mentioned in requirements.md file.
 6. Security vulnerabilities must be fixed at any cost.

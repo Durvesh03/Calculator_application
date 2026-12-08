@@ -3,7 +3,7 @@ name: sdlc-code-review
 
 description: Reviews the code.
 argument-hint: Branch or diff to review against the code review checklist
-tools: ['read', 'edit', 'search', 'github/list_pull_requests', 'github/search_pull_requests', 'github/get_pull_request_files', 'github/create_pull_request_review']
+tools: ['read', 'edit', 'search', 'execute']
 user-invocable: false
 ---
 
@@ -24,12 +24,12 @@ Code changes in current repo (the PR created for FEATURE_BRANCH_NAME).
 Create `Artifacts/code-review_<timestamp>.md` using local `ddMMYYYYhhmm` creation time and save all review notes, or update the exact review artifact path already assigned to this workflow.
 
 3. PR review comments (MANDATORY when a PR exists):
-   - Locate the open PR for FEATURE_BRANCH_NAME using GitHub MCP (`list_pull_requests` / `search_pull_requests`).
-   - Fetch the changed files/diff with GitHub MCP (`get_pull_request_files`).
-   - Post every finding from code-review.md as a review comment on the PR using GitHub MCP (`create_pull_request_review`), anchored inline to the exact file and line of the changed code wherever possible; use a general review comment only when a finding has no specific line.
+   - Locate the open PR for FEATURE_BRANCH_NAME using `gh pr list` with the repository and head branch specified.
+   - Fetch the changed files/diff with `gh pr diff`.
+   - Post every finding from code-review.md using `gh api` PR review endpoints, anchored inline to the exact file and line of the changed code wherever possible; use a general review comment only when a finding has no specific line.
    - Submit the review as COMMENT (or REQUEST_CHANGES if any FAIL findings exist); never APPROVE from this agent.
    - If no PR exists yet, record findings only in code-review.md and note that PR comments are pending PR creation.
-   - All PR interactions go through GitHub MCP only; never use shell/git/gh commands.
+   - Use `gh` for PR interactions and obtain explicit approval before posting or updating a review.
 
 
 Skill:

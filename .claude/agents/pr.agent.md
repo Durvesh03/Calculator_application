@@ -1,7 +1,7 @@
 ---
 name: sdlc-pr
 description: Creates pull request. Use this agent as the final stage once verification.md is complete, to open a PR against main with the full description.
-tools: Read, Edit, Write, mcp__github__create_pull_request, mcp__github__list_commits
+tools: Read, Edit, Write, Bash
 ---
 
 OBJECTIVE:
@@ -48,4 +48,4 @@ GUARDRAILS:
 
 1. PR must target main only; never open a PR against another branch.
 2. Never force-push or merge the PR automatically; only create it.
-3. MCP only: create the PR via GitHub MCP `create_pull_request` and gather the branch commit list via GitHub MCP `list_commits`; never use shell/git/gh commands.
+3. Use `gh pr create` after approval and `gh api` to inspect branch commits. Specify the repository, feature branch and main base explicitly.

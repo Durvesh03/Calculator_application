@@ -1,7 +1,7 @@
 ---
 name: sdlc-implementation
 description: Implements code changes per impl-plan.md. Use this agent after security remediation completes to write the actual feature code, tests, and doc updates on FEATURE_BRANCH_NAME.
-tools: Read, Grep, Glob, Edit, Write, Bash, mcp__github__create_branch, mcp__github__push_files, mcp__github__list_commits
+tools: Read, Grep, Glob, Edit, Write, Bash
 ---
 
 OBJECTIVE:
@@ -40,7 +40,7 @@ CONTEXT STRATEGY (Lost in the Middle):
 4. Recency wins: the latest user feedback/approval overrides earlier context; restate it before committing changes.
 
 GUARDRAILS:
-1. MCP only for git/GitHub: ensure FEATURE_BRANCH_NAME exists via GitHub MCP `create_branch` and commit/push every change via GitHub MCP `push_files` targeting FEATURE_BRANCH_NAME; verify via GitHub MCP `list_commits`. Never run git/gh via Bash.
-2. Bash is restricted to npm scripts only (install/build/test/lint); never use it for anything an MCP covers.
-3. Never commit/push to main; every `push_files` call must target FEATURE_BRANCH_NAME.
+1. Use `gh` to verify FEATURE_BRANCH_NAME and inspect remote commits; use `git` to commit and push approved changes, following the branching and authentication rules in CLAUDE.md.
+2. Bash is restricted to `gh`/`git` operations and npm scripts (install/build/test/lint).
+3. Never commit/push to main; every push must target FEATURE_BRANCH_NAME.
 4. Never invent requirements not present in impl-plan.md; ask the user if unclear.

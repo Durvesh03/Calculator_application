@@ -38,7 +38,7 @@ Human Approval Policy (MANDATORY):
 
 1. Before advancing past ANY stage, show the user the full content/diff of any file created or updated in that stage, any commit(s) about to be pushed, and/or any PR about to be created/updated.
 
-2. Explicitly ask for approval (e.g. "Do you approve these changes to proceed?") and WAIT; never invoke the next stage, push commits (via GitHub MCP `push_files`), or create/update a PR without explicit user approval of that stage's output.
+2. Explicitly ask for approval (e.g. "Do you approve these changes to proceed?") and WAIT; never invoke the next stage, push commits, or create/update a PR without explicit user approval of that stage's output.
 
 3. If the user requests changes, redo that same stage with the feedback and repeat the approval step until approved.
 
@@ -50,8 +50,8 @@ Guardrail Enforcement (MANDATORY):
 
 1. Guardrails must be verified with explicit commands/checks, not left to agent judgement alone:
 
-   - Branch safety: FEATURE_BRANCH_NAME must exist (created from main via GitHub MCP `create_branch` if missing) and every commit must be pushed via GitHub MCP `push_files` targeting FEATURE_BRANCH_NAME and never `main`, verified via GitHub MCP `list_commits` before any file/code edit is committed.
-   - No direct commits to main: never call GitHub MCP `push_files`/`create_or_update_file` with branch `main`; confirm via GitHub MCP `list_commits` on `main` that this workflow added no commits there.
+   - Branch safety: FEATURE_BRANCH_NAME must exist (created from main with `gh api` if missing) and every commit must be pushed only to FEATURE_BRANCH_NAME, never `main`. Verify the remote feature branch and its head with `gh api` before committing and after pushing.
+   - No direct commits to main: never commit or push to `main`; compare the remote `main` commit list before and after the workflow using `gh api`.
    - Secret scan: search diffs for `api[_-]?key|secret|password|token|BEGIN (RSA|PRIVATE) KEY` (case-insensitive) before every commit, in Security Remediation, Implementation, and PR.
    - Dependency guardrail: diff `package.json`/lockfiles; any new dependency requires explicit user approval in that stage's approval step.
    - Scope guardrail: each stage only edits files listed as "impacted" in architecture.md/impl-plan.md; out-of-scope edits require a documented reason in the stage artifact.
@@ -62,13 +62,14 @@ Guardrail Enforcement (MANDATORY):
 
 MCP Tooling Policy (MANDATORY):
 
-1. Whenever an MCP server covers an operation, agents must use that MCP exclusively — never bash/shell equivalents:
+1. Use the following tools for each operation:
 
    - Jira: Atlassian MCP (`getJiraIssue`) for reading stories.
-   - Git/GitHub: GitHub MCP (`create_branch`, `push_files`, `list_commits`, `create_pull_request`, `list_pull_requests`, `search_pull_requests`, `get_pull_request_files`, `create_pull_request_review`) for branches, commits/pushes, PRs, and PR reviews. No `git`/`gh` shell commands anywhere in the pipeline.
+   - Git/GitHub: use GitHub CLI (`gh`) for remote branch, commit history, PR, and review operations; use `git` for local diffs, commits, and pushes. Never use GitHub MCP. Verify the authenticated account with `gh api user --jq .login` and repository access before GitHub operations; for `Durvesh03/Calculator_application`, the expected account is `Durvesh03`. If authentication fails or the account is unexpected, stop and ask the user to authenticate. For a system `GITHUB_PERSONAL_ACCESS_TOKEN`, set `GH_TOKEN` in the command process without printing the value. Never write credentials to files, artifacts, logs, or command arguments.
+   - In each fresh shell, resolve `gh` from PATH and set `GH_TOKEN` from the process or user/system environment if needed; a `.env` file is not loaded automatically. Explicitly target REPO_URL for `gh` and the matching Git remote for pushes. If Git push authentication is unavailable, stop and ask the user to configure Git credentials; never embed a token in a URL.
    - Browser/UI testing: Playwright MCP browser tools for all UI interaction and evidence.
 
-2. The `execute` tool is allowed ONLY in Security Remediation, Implementation, and Verify, and ONLY for npm scripts (install/build/test/lint/dev server). All other agents have no shell access.
+2. `execute` is allowed for `gh`/`git` operations in Security Remediation, Implementation, Review, and PR; npm scripts remain limited to Security Remediation, Implementation, and Verify. Do not use shell commands for Jira or browser/UI operations.
 
 3. Each `.agent.md` file lists only the tools its stage requires; do not add tools a stage does not need.
 
@@ -112,13 +113,13 @@ Branching rule (MANDATORY):
 
 1. Use FEATURE_BRANCH_NAME exactly as provided by the user.
 
-2. Ensure FEATURE_BRANCH_NAME exists (create it from main via GitHub MCP `create_branch`) before any code changes are committed.
+2. Ensure FEATURE_BRANCH_NAME exists (create it from the remote main commit via `gh api` if absent) before any code changes are committed. Treat only a confirmed missing branch as absent; stop on authentication or other errors.
 
-3. If the branch exists, use it as-is; every commit is pushed to it via GitHub MCP `push_files`.
+3. If the branch exists, use it as-is; commit and push only approved changes to that branch.
 
 4. Never commit directly to main.
 
-5. The Security Remediation stage is responsible for enforcing this rule first: if FEATURE_BRANCH_NAME does not exist, it must create it via GitHub MCP `create_branch` before scanning or fixing anything, and every subsequent push must target FEATURE_BRANCH_NAME.
+5. Security Remediation enforces this first: create FEATURE_BRANCH_NAME from main via `gh api` if absent before scanning or fixing anything. Verify the remote repository, feature branch, local branch and remote head before committing; stage only approved files, check the staged diff, and push explicitly to FEATURE_BRANCH_NAME without force. Stop on pre-existing staged changes, dirty-worktree conflicts or remote divergence instead of overwriting changes.
 
 
 
@@ -160,7 +161,7 @@ Gate 4 — Plan Approved
 
 Gate 5 — Security Remediation Complete
 
-1. FEATURE_BRANCH_NAME exists (created from main via GitHub MCP `create_branch` if it did not exist; never main) and all fixes pushed to it via GitHub MCP `push_files`
+1. FEATURE_BRANCH_NAME exists (created from main via `gh api` if absent; never main) and all fixes are pushed to it with `git`
 
 2. security-remediation.md documents vulnerabilities found and fixes applied
 

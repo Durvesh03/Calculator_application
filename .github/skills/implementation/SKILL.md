@@ -18,11 +18,11 @@ Resolve bare artifact names to the exact current-workflow paths supplied by the 
 
 Do NOT ask any additional questions.
 
-1. Ensure the branch exists before changes (GitHub MCP only; never git/gh via shell):
+1. Ensure the branch exists before changes using GitHub CLI:
 
-  a. Verify FEATURE_BRANCH_NAME exists on REPO_URL via GitHub MCP list_commits (sha = FEATURE_BRANCH_NAME).
+  a. Verify FEATURE_BRANCH_NAME and its remote head on REPO_URL with `gh api`.
 
-  b. If it does not exist, create it from main via GitHub MCP create_branch.
+  b. If confirmed absent, create it from the remote main commit with `gh api`; stop on authentication or other errors.
 
   c. Never target main with any commit/push.
 
@@ -36,9 +36,9 @@ Do NOT ask any additional questions.
 
   c. Keep visible keyboard focus
 
-4. Run any available scripts (build/test/lint); shell usage is restricted to npm scripts only. If none exist, document limitations.
+4. Run any available scripts (build/test/lint); shell usage is restricted to GitHub operations and npm scripts. If none exist, document limitations.
 
-5. After explicit user approval, commit the changes via GitHub MCP push_files targeting FEATURE_BRANCH_NAME (never main); confirm via GitHub MCP list_commits.
+5. After explicit user approval, commit and push only approved changes to FEATURE_BRANCH_NAME with `git` (never main); confirm the remote head with `gh api`.
 
 6. Capture evidence for verification.md (commands + results).
 

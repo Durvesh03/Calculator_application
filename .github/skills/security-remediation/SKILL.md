@@ -16,11 +16,11 @@ Resolve bare artifact names to the exact current-workflow paths supplied by the 
 
 Do NOT ask any additional questions.
 
-1. Ensure the correct branch exists before any changes (GitHub MCP only; never git/gh via shell):
+1. Ensure the correct branch exists before any changes using GitHub CLI:
 
-  a. Verify FEATURE_BRANCH_NAME exists on REPO_URL via GitHub MCP list_commits (sha = FEATURE_BRANCH_NAME).
+  a. Verify FEATURE_BRANCH_NAME and its remote head on REPO_URL with `gh api`.
 
-  b. If it does not exist, create it from main via GitHub MCP create_branch.
+  b. If confirmed absent, create it from the remote main commit with `gh api`; stop on authentication or other errors.
 
   c. Never target main with any commit/push.
 
@@ -43,6 +43,6 @@ Do NOT ask any additional questions.
   - Fix applied
   - Verification (how it was confirmed fixed)
 
-5. Run any available lint/test scripts to confirm no regressions (shell usage restricted to npm scripts only).
+5. Run any available lint/test scripts to confirm no regressions (shell usage restricted to GitHub operations and npm scripts).
 
-6. After explicit user approval, commit the fixes via GitHub MCP push_files targeting FEATURE_BRANCH_NAME (never main); confirm via GitHub MCP list_commits.
+6. After explicit user approval, commit and push only approved fixes to FEATURE_BRANCH_NAME with `git` (never main); confirm the remote head with `gh api`.

@@ -4,20 +4,6 @@
       "type": "http",
 			"url": "https://mcp.atlassian.com/v2/mcp"
     },
-    "github": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "-y",
-        "dotenv-cli",
-        "-e",
-        ".env",
-        "--",
-        "npx",
-        "-y",
-        "@modelcontextprotocol/server-github"
-      ]
-    },
     "playwright": {
       "type": "stdio",
       "command": "npx",

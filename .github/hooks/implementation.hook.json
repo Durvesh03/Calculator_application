@@ -4,16 +4,16 @@
 		"userPromptSubmitted": [
 			{
 				"type": "command",
-				"bash": "echo 'GATE 6 (Implementation) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in copilot-instructions.md; artifact names denote exact current-workflow paths, not root filenames. (2) security-remediation.md exists and Gate 5 passed. (3) REPO_URL and FEATURE_BRANCH_NAME provided. (4) FEATURE_BRANCH_NAME exists and is the only push target (never main) - verified via GitHub MCP list_commits.'",
-				"powershell": "Write-Output 'GATE 6 (Implementation) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in copilot-instructions.md; artifact names denote exact current-workflow paths, not root filenames. (2) security-remediation.md exists and Gate 5 passed. (3) REPO_URL and FEATURE_BRANCH_NAME provided. (4) FEATURE_BRANCH_NAME exists and is the only push target (never main) - verified via GitHub MCP list_commits.'",
+				"bash": "echo 'GATE 6 (Implementation) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in copilot-instructions.md; artifact names denote exact current-workflow paths, not root filenames. (2) security-remediation.md exists and Gate 5 passed. (3) REPO_URL and FEATURE_BRANCH_NAME provided. (4) FEATURE_BRANCH_NAME exists and is the only push target (never main) - verified via gh api.'",
+				"powershell": "Write-Output 'GATE 6 (Implementation) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in copilot-instructions.md; artifact names denote exact current-workflow paths, not root filenames. (2) security-remediation.md exists and Gate 5 passed. (3) REPO_URL and FEATURE_BRANCH_NAME provided. (4) FEATURE_BRANCH_NAME exists and is the only push target (never main) - verified via gh api.'",
 				"timeoutSec": 10
 			}
 		],
 		"agentStop": [
 			{
 				"type": "command",
-				"bash": "echo 'GATE 6 (Implementation) POST-CHECK - before moving to Review: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) Changes committed to FEATURE_BRANCH_NAME via GitHub MCP push_files only (never main). (3) Available build/test/lint scripts run if present (execute used for npm scripts only); otherwise documented as skipped.'",
-				"powershell": "Write-Output 'GATE 6 (Implementation) POST-CHECK - before moving to Review: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) Changes committed to FEATURE_BRANCH_NAME via GitHub MCP push_files only (never main). (3) Available build/test/lint scripts run if present (execute used for npm scripts only); otherwise documented as skipped.'",
+				"bash": "echo 'GATE 6 (Implementation) POST-CHECK - before moving to Review: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) Changes committed and pushed with git to FEATURE_BRANCH_NAME only (never main). (3) Available build/test/lint scripts run if present (execute used for GitHub operations and npm scripts only); otherwise documented as skipped.'",
+				"powershell": "Write-Output 'GATE 6 (Implementation) POST-CHECK - before moving to Review: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) Changes committed and pushed with git to FEATURE_BRANCH_NAME only (never main). (3) Available build/test/lint scripts run if present (execute used for GitHub operations and npm scripts only); otherwise documented as skipped.'",
 				"timeoutSec": 10
 			}
 		]
