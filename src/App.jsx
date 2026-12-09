@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { calculate } from "./calculator.js";
 import "./App.css";
 
 function App() {
@@ -35,21 +36,6 @@ function App() {
 
     setWaitingForSecondNumber(true);
     setOperator(nextOperator);
-  };
-
-  const calculate = (first, second, operator) => {
-    switch (operator) {
-      case "+":
-        return first + second;
-      case "-":
-        return first - second;
-      case "*":
-        return first * second;
-      case "/":
-        return first / second;
-      default:
-        return NaN;
-    }
   };
 
   const handleEquals = () => {
@@ -145,7 +131,7 @@ function App() {
           0
         </button>
 
-        <button onClick={handleDecimal}>.</button>
+        <button className="decimal" onClick={handleDecimal}>.</button>
       </div>
     </div>
   );
