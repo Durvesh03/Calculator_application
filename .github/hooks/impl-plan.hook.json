@@ -1,19 +1,30 @@
 {
 	"version": 1,
 	"hooks": {
-		"userPromptSubmitted": [
+		"subagentStart": [
 			{
 				"type": "command",
-				"bash": "echo 'GATE 4 (Implementation Planning) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in copilot-instructions.md; artifact names denote exact current-workflow paths, not root filenames. (2) design-review.md exists and Gate 3 passed.'",
-				"powershell": "Write-Output 'GATE 4 (Implementation Planning) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in copilot-instructions.md; artifact names denote exact current-workflow paths, not root filenames. (2) design-review.md exists and Gate 3 passed.'",
+				"matcher": "sdlc-impl-plan",
+				"command": "node .github/hooks/scripts/gate-message.cjs",
+				"cwd": ".",
+				"env": {
+					"SDLC_GATE_AGENT": "sdlc-impl-plan",
+					"SDLC_GATE_PHASE": "pre",
+					"SDLC_GATE_MESSAGE": "GATE 4 (Implementation Planning) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in copilot-instructions.md; artifact names denote exact current-workflow paths, not root filenames. (2) design-review.md exists and Gate 3 passed."
+				},
 				"timeoutSec": 10
 			}
 		],
-		"agentStop": [
+		"subagentStop": [
 			{
 				"type": "command",
-				"bash": "echo 'GATE 4 (Implementation Planning) POST-CHECK - before moving to Security Remediation: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) impl-plan.md is dependency ordered. (3) impl-plan.md includes a verification approach.'",
-				"powershell": "Write-Output 'GATE 4 (Implementation Planning) POST-CHECK - before moving to Security Remediation: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) impl-plan.md is dependency ordered. (3) impl-plan.md includes a verification approach.'",
+				"command": "node .github/hooks/scripts/gate-message.cjs",
+				"cwd": ".",
+				"env": {
+					"SDLC_GATE_AGENT": "sdlc-impl-plan",
+					"SDLC_GATE_PHASE": "post",
+					"SDLC_GATE_MESSAGE": "GATE 4 (Implementation Planning) POST-CHECK - before moving to Security Remediation: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) impl-plan.md is dependency ordered. (3) impl-plan.md includes a verification approach."
+				},
 				"timeoutSec": 10
 			}
 		]

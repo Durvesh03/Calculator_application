@@ -1,0 +1,28 @@
+{
+	"hooks": {
+		"SubagentStart": [
+			{
+				"matcher": "sdlc-architecture|sdlc-code-review|sdlc-design-review|sdlc-impl-plan|sdlc-implementation|sdlc-pr|sdlc-requirements|sdlc-security-remediation|sdlc-verify",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "node .claude/hooks/gate-message.cjs",
+						"timeout": 10
+					}
+				]
+			}
+		],
+		"SubagentStop": [
+			{
+				"matcher": "sdlc-architecture|sdlc-code-review|sdlc-design-review|sdlc-impl-plan|sdlc-implementation|sdlc-pr|sdlc-requirements|sdlc-security-remediation|sdlc-verify",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "node .claude/hooks/gate-message.cjs",
+						"timeout": 10
+					}
+				]
+			}
+		]
+	}
+}

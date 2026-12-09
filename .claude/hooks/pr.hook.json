@@ -1,19 +1,30 @@
 {
 	"version": 1,
 	"hooks": {
-		"userPromptSubmitted": [
+		"SubagentStart": [
 			{
 				"type": "command",
-				"bash": "echo 'GATE 9 (PR) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in CLAUDE.md; artifact names denote exact current-workflow paths, not root filenames. (2) Gate 8 passed (verification.md complete). (3) Draft PR description includes the AI disclosure: This pull request was created with AI assistance. (4) Draft PR description shown to user and explicitly approved BEFORE the PR is created/updated via gh pr create.'",
-				"powershell": "Write-Output 'GATE 9 (PR) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in CLAUDE.md; artifact names denote exact current-workflow paths, not root filenames. (2) Gate 8 passed (verification.md complete). (3) Draft PR description includes the AI disclosure: This pull request was created with AI assistance. (4) Draft PR description shown to user and explicitly approved BEFORE the PR is created/updated via gh pr create.'",
+				"matcher": "sdlc-pr",
+				"command": "node .claude/hooks/gate-message.cjs",
+				"cwd": ".",
+				"env": {
+					"SDLC_GATE_AGENT": "sdlc-pr",
+					"SDLC_GATE_PHASE": "pre",
+					"SDLC_GATE_MESSAGE": "GATE 9 (PR) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in CLAUDE.md; artifact names denote exact current-workflow paths, not root filenames. (2) Gate 8 passed (verification.md complete). (3) Draft PR description includes the AI disclosure: This pull request was created with AI assistance. (4) Draft PR description shown to user and explicitly approved BEFORE the PR is created/updated via gh pr create."
+				},
 				"timeoutSec": 10
 			}
 		],
-		"agentStop": [
+		"SubagentStop": [
 			{
 				"type": "command",
-				"bash": "echo 'GATE 9 (PR) POST-CHECK - workflow complete: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) PR targets main and was created via gh pr create only. (3) PR description includes Summary, Changes, Evidence, Limitations, Reviewer Checklist. (4) PR description includes the AI disclosure: This pull request was created with AI assistance.'",
-				"powershell": "Write-Output 'GATE 9 (PR) POST-CHECK - workflow complete: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) PR targets main and was created via gh pr create only. (3) PR description includes Summary, Changes, Evidence, Limitations, Reviewer Checklist. (4) PR description includes the AI disclosure: This pull request was created with AI assistance.'",
+				"command": "node .claude/hooks/gate-message.cjs",
+				"cwd": ".",
+				"env": {
+					"SDLC_GATE_AGENT": "sdlc-pr",
+					"SDLC_GATE_PHASE": "post",
+					"SDLC_GATE_MESSAGE": "GATE 9 (PR) POST-CHECK - workflow complete: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) PR targets main and was created via gh pr create only. (3) PR description includes Summary, Changes, Evidence, Limitations, Reviewer Checklist. (4) PR description includes the AI disclosure: This pull request was created with AI assistance."
+				},
 				"timeoutSec": 10
 			}
 		]

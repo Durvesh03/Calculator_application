@@ -1,19 +1,30 @@
 {
 	"version": 1,
 	"hooks": {
-		"userPromptSubmitted": [
+		"subagentStart": [
 			{
 				"type": "command",
-				"bash": "echo 'GATE 7 (Review) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in copilot-instructions.md; artifact names denote exact current-workflow paths, not root filenames. (2) Gate 6 passed (implementation complete on FEATURE_BRANCH_NAME).'",
-				"powershell": "Write-Output 'GATE 7 (Review) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in copilot-instructions.md; artifact names denote exact current-workflow paths, not root filenames. (2) Gate 6 passed (implementation complete on FEATURE_BRANCH_NAME).'",
+				"matcher": "sdlc-code-review",
+				"command": "node .github/hooks/scripts/gate-message.cjs",
+				"cwd": ".",
+				"env": {
+					"SDLC_GATE_AGENT": "sdlc-code-review",
+					"SDLC_GATE_PHASE": "pre",
+					"SDLC_GATE_MESSAGE": "GATE 7 (Review) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in copilot-instructions.md; artifact names denote exact current-workflow paths, not root filenames. (2) Gate 6 passed (implementation complete on FEATURE_BRANCH_NAME)."
+				},
 				"timeoutSec": 10
 			}
 		],
-		"agentStop": [
+		"subagentStop": [
 			{
 				"type": "command",
-				"bash": "echo 'GATE 7 (Review) POST-CHECK - before moving to Verify: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) Code review checklist completed. (3) Any issues raised during review addressed. (4) When a PR exists, findings posted as PR review comments via gh api only.'",
-				"powershell": "Write-Output 'GATE 7 (Review) POST-CHECK - before moving to Verify: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) Code review checklist completed. (3) Any issues raised during review addressed. (4) When a PR exists, findings posted as PR review comments via gh api only.'",
+				"command": "node .github/hooks/scripts/gate-message.cjs",
+				"cwd": ".",
+				"env": {
+					"SDLC_GATE_AGENT": "sdlc-code-review",
+					"SDLC_GATE_PHASE": "post",
+					"SDLC_GATE_MESSAGE": "GATE 7 (Review) POST-CHECK - before moving to Verify: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) Code review checklist completed. (3) Any issues raised during review addressed. (4) When a PR exists, findings posted as PR review comments via gh api only."
+				},
 				"timeoutSec": 10
 			}
 		]

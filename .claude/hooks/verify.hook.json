@@ -1,19 +1,30 @@
 {
 	"version": 1,
 	"hooks": {
-		"userPromptSubmitted": [
+		"SubagentStart": [
 			{
 				"type": "command",
-				"bash": "echo 'GATE 8 (Verify) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in CLAUDE.md; artifact names denote exact current-workflow paths, not root filenames. (2) Gate 7 passed (review issues addressed).'",
-				"powershell": "Write-Output 'GATE 8 (Verify) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in CLAUDE.md; artifact names denote exact current-workflow paths, not root filenames. (2) Gate 7 passed (review issues addressed).'",
+				"matcher": "sdlc-verify",
+				"command": "node .claude/hooks/gate-message.cjs",
+				"cwd": ".",
+				"env": {
+					"SDLC_GATE_AGENT": "sdlc-verify",
+					"SDLC_GATE_PHASE": "pre",
+					"SDLC_GATE_MESSAGE": "GATE 8 (Verify) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in CLAUDE.md; artifact names denote exact current-workflow paths, not root filenames. (2) Gate 7 passed (review issues addressed)."
+				},
 				"timeoutSec": 10
 			}
 		],
-		"agentStop": [
+		"SubagentStop": [
 			{
 				"type": "command",
-				"bash": "echo 'GATE 8 (Verify) POST-CHECK - before moving to PR: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) verification.md includes evidence (commands plus outputs and/or manual checklist). (3) UI test cases executed via Playwright MCP with snapshot evidence; Bash used for npm scripts only. (4) User has explicitly reviewed and approved verification.md.'",
-				"powershell": "Write-Output 'GATE 8 (Verify) POST-CHECK - before moving to PR: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) verification.md includes evidence (commands plus outputs and/or manual checklist). (3) UI test cases executed via Playwright MCP with snapshot evidence; Bash used for npm scripts only. (4) User has explicitly reviewed and approved verification.md.'",
+				"command": "node .claude/hooks/gate-message.cjs",
+				"cwd": ".",
+				"env": {
+					"SDLC_GATE_AGENT": "sdlc-verify",
+					"SDLC_GATE_PHASE": "post",
+					"SDLC_GATE_MESSAGE": "GATE 8 (Verify) POST-CHECK - before moving to PR: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) verification.md includes evidence (commands plus outputs and/or manual checklist). (3) UI test cases executed via Playwright MCP with snapshot evidence; Bash used for npm scripts only. (4) User has explicitly reviewed and approved verification.md."
+				},
 				"timeoutSec": 10
 			}
 		]

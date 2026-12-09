@@ -1,19 +1,30 @@
 {
 	"version": 1,
 	"hooks": {
-		"userPromptSubmitted": [
+		"SubagentStart": [
 			{
 				"type": "command",
-				"bash": "echo 'GATE 1 (Requirements) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in CLAUDE.md; artifact names denote exact current-workflow paths, not root filenames. (2) JIRA_STORY_URL provided by user; fetch the story via Atlassian MCP getJiraIssue only, never via shell or generic web fetch.'",
-				"powershell": "Write-Output 'GATE 1 (Requirements) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in CLAUDE.md; artifact names denote exact current-workflow paths, not root filenames. (2) JIRA_STORY_URL provided by user; fetch the story via Atlassian MCP getJiraIssue only, never via shell or generic web fetch.'",
+				"matcher": "sdlc-requirements",
+				"command": "node .claude/hooks/gate-message.cjs",
+				"cwd": ".",
+				"env": {
+					"SDLC_GATE_AGENT": "sdlc-requirements",
+					"SDLC_GATE_PHASE": "pre",
+					"SDLC_GATE_MESSAGE": "GATE 1 (Requirements) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in CLAUDE.md; artifact names denote exact current-workflow paths, not root filenames. (2) JIRA_STORY_URL provided by user; fetch the story via Atlassian MCP getJiraIssue only, never via shell or generic web fetch."
+				},
 				"timeoutSec": 10
 			}
 		],
-		"agentStop": [
+		"SubagentStop": [
 			{
 				"type": "command",
-				"bash": "echo 'GATE 1 (Requirements) POST-CHECK - before moving to Architecture: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) requirements.md includes scope, FR/NFR, acceptance criteria. (3) Open questions resolved or explicitly deferred. (4) User has explicitly reviewed and approved requirements.md (Human Approval Policy, CLAUDE.md).'",
-				"powershell": "Write-Output 'GATE 1 (Requirements) POST-CHECK - before moving to Architecture: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) requirements.md includes scope, FR/NFR, acceptance criteria. (3) Open questions resolved or explicitly deferred. (4) User has explicitly reviewed and approved requirements.md (Human Approval Policy, CLAUDE.md).'",
+				"command": "node .claude/hooks/gate-message.cjs",
+				"cwd": ".",
+				"env": {
+					"SDLC_GATE_AGENT": "sdlc-requirements",
+					"SDLC_GATE_PHASE": "post",
+					"SDLC_GATE_MESSAGE": "GATE 1 (Requirements) POST-CHECK - before moving to Architecture: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) requirements.md includes scope, FR/NFR, acceptance criteria. (3) Open questions resolved or explicitly deferred. (4) User has explicitly reviewed and approved requirements.md (Human Approval Policy, CLAUDE.md)."
+				},
 				"timeoutSec": 10
 			}
 		]

@@ -93,6 +93,8 @@ Before starting a stage and before advancing past it, read the matching gate-che
 
 e.g. requirements.hook.json, architecture.hook.json, design-review.hook.json, impl-plan.hook.json, security-remediation.hook.json, implementation.hook.json, code-review.hook.json, verify.hook.json, pr.hook.json
 
+These hooks fire automatically on `SubagentStart`/`SubagentStop` (registered in `.claude/settings.json`) when you invoke a stage subagent (e.g. invoking sdlc-requirements fires requirements.hook.json). In every stage status message, display the stage's `[SDLC HOOK]` PRE-CHECK banner and POST-CHECK banner (with PASS/FAIL per item) returned by the subagent; if the subagent omitted one, quote its `SDLC_GATE_MESSAGE` from the gate-check file instead.
+
 CONTEXT STRATEGY (Lost in the Middle):
 
 1. Anchor first and last: start and end every pipeline status message with "Stage N — <name> (Gate N)" plus the pending approval/question.

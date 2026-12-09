@@ -1,19 +1,30 @@
 {
 	"version": 1,
 	"hooks": {
-		"userPromptSubmitted": [
+		"SubagentStart": [
 			{
 				"type": "command",
-				"bash": "echo 'GATE 3 (Design Review) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in CLAUDE.md; artifact names denote exact current-workflow paths, not root filenames. (2) architecture.md exists and Gate 2 passed.'",
-				"powershell": "Write-Output 'GATE 3 (Design Review) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in CLAUDE.md; artifact names denote exact current-workflow paths, not root filenames. (2) architecture.md exists and Gate 2 passed.'",
+				"matcher": "sdlc-design-review",
+				"command": "node .claude/hooks/gate-message.cjs",
+				"cwd": ".",
+				"env": {
+					"SDLC_GATE_AGENT": "sdlc-design-review",
+					"SDLC_GATE_PHASE": "pre",
+					"SDLC_GATE_MESSAGE": "GATE 3 (Design Review) PRE-CHECK - before starting: (1) Apply the Artifact naming and handoff policy in CLAUDE.md; artifact names denote exact current-workflow paths, not root filenames. (2) architecture.md exists and Gate 2 passed."
+				},
 				"timeoutSec": 10
 			}
 		],
-		"agentStop": [
+		"SubagentStop": [
 			{
 				"type": "command",
-				"bash": "echo 'GATE 3 (Design Review) POST-CHECK - before moving to Implementation Planning: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) design-review.md includes risks/gaps and decisions. (3) architecture.md updated if required. (4) User has explicitly reviewed and approved design-review.md (and any architecture.md updates).'",
-				"powershell": "Write-Output 'GATE 3 (Design Review) POST-CHECK - before moving to Implementation Planning: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) design-review.md includes risks/gaps and decisions. (3) architecture.md updated if required. (4) User has explicitly reviewed and approved design-review.md (and any architecture.md updates).'",
+				"command": "node .claude/hooks/gate-message.cjs",
+				"cwd": ".",
+				"env": {
+					"SDLC_GATE_AGENT": "sdlc-design-review",
+					"SDLC_GATE_PHASE": "post",
+					"SDLC_GATE_MESSAGE": "GATE 3 (Design Review) POST-CHECK - before moving to Implementation Planning: (1) Every generated artifact exists in Artifacts/ as artifact-name_ddMMYYYYhhmm.md; exact paths returned for approval and handoff, with assigned paths retained for revisions. (2) design-review.md includes risks/gaps and decisions. (3) architecture.md updated if required. (4) User has explicitly reviewed and approved design-review.md (and any architecture.md updates)."
+				},
 				"timeoutSec": 10
 			}
 		]
