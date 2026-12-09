@@ -9,6 +9,16 @@ body {
 }
 
 .calculator {
+  --number-bg: #b91c1c;
+  --number-hover-bg: #991b1b;
+  --number-active-bg: #7f1d1d;
+  --number-text: #ffffff;
+  --action-bg: #facc15;
+  --action-hover-bg: #eab308;
+  --action-active-bg: #ca8a04;
+  --action-text: #171717;
+  --focus-inner: #ffffff;
+  --focus-outer: #111827;
   width: 320px;
   margin: 100px auto;
   padding: 20px;
@@ -34,17 +44,22 @@ body {
   gap: 10px;
 }
 
-button {
+.calculator .buttons button {
   height: 60px;
   border: none;
   border-radius: 8px;
   font-size: 22px;
   cursor: pointer;
+  background: var(--action-bg);
+  color: var(--action-text);
 }
 
-button:hover {
-  opacity: 0.8;
-}
+.calculator .buttons .number { background: var(--number-bg); color: var(--number-text); }
+.calculator .buttons button:hover { background: var(--action-hover-bg); }
+.calculator .buttons .number:hover { background: var(--number-hover-bg); }
+.calculator .buttons button:active { background: var(--action-active-bg); }
+.calculator .buttons .number:active { background: var(--number-active-bg); }
+.calculator .buttons button:focus-visible { outline: 3px solid var(--focus-inner); outline-offset: 2px; box-shadow: 0 0 0 6px var(--focus-outer); }
 
 .clear {
   grid-column: span 2;
