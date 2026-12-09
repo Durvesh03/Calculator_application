@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { calculate } from "./calculator.js";
 import "./App.css";
 
 function App() {
@@ -35,11 +36,6 @@ function App() {
 
     setWaitingForSecondNumber(true);
     setOperator(nextOperator);
-  };
-
-  const calculate = (first, second, operator) => {
-    // Vulnerable: builds an expression string and evaluates it (CWE-95 code injection).
-    return eval(`${first}${operator}${second}`);
   };
 
   const handleEquals = () => {
@@ -84,32 +80,58 @@ function App() {
           C
         </button>
 
-        <button onClick={() => inputOperator("/")}>÷</button>
-        <button onClick={() => inputOperator("*")}>×</button>
+        <button className="operator" onClick={() => inputOperator("/")}>
+          ÷
+        </button>
+        <button className="operator" onClick={() => inputOperator("*")}>
+          ×
+        </button>
 
-        <button onClick={() => inputNumber("7")}>7</button>
-        <button onClick={() => inputNumber("8")}>8</button>
-        <button onClick={() => inputNumber("9")}>9</button>
-        <button onClick={() => inputOperator("-")}>−</button>
+        <button className="digit" onClick={() => inputNumber("7")}>
+          7
+        </button>
+        <button className="digit" onClick={() => inputNumber("8")}>
+          8
+        </button>
+        <button className="digit" onClick={() => inputNumber("9")}>
+          9
+        </button>
+        <button className="operator" onClick={() => inputOperator("-")}>
+          −
+        </button>
 
-        <button onClick={() => inputNumber("4")}>4</button>
-        <button onClick={() => inputNumber("5")}>5</button>
-        <button onClick={() => inputNumber("6")}>6</button>
-        <button onClick={() => inputOperator("+")}>+</button>
+        <button className="digit" onClick={() => inputNumber("4")}>
+          4
+        </button>
+        <button className="digit" onClick={() => inputNumber("5")}>
+          5
+        </button>
+        <button className="digit" onClick={() => inputNumber("6")}>
+          6
+        </button>
+        <button className="operator" onClick={() => inputOperator("+")}>
+          +
+        </button>
 
-        <button onClick={() => inputNumber("1")}>1</button>
-        <button onClick={() => inputNumber("2")}>2</button>
-        <button onClick={() => inputNumber("3")}>3</button>
+        <button className="digit" onClick={() => inputNumber("1")}>
+          1
+        </button>
+        <button className="digit" onClick={() => inputNumber("2")}>
+          2
+        </button>
+        <button className="digit" onClick={() => inputNumber("3")}>
+          3
+        </button>
 
         <button className="equals" onClick={handleEquals}>
           =
         </button>
 
-        <button className="zero" onClick={() => inputNumber("0")}>
+        <button className="zero digit" onClick={() => inputNumber("0")}>
           0
         </button>
 
-        <button onClick={handleDecimal}>.</button>
+        <button className="decimal" onClick={handleDecimal}>.</button>
       </div>
     </div>
   );

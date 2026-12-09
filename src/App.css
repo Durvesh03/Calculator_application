@@ -9,10 +9,26 @@ body {
 }
 
 .calculator {
+  --calculator-shell-background: #222;
+  --digit-background: #b91c1c;
+  --digit-background-hover: #991b1b;
+  --digit-background-active: #7f1d1d;
+  --digit-foreground: #fff;
+  --highlight-background: #fde047;
+  --highlight-background-hover: #eab308;
+  --highlight-background-active: #ca8a04;
+  --highlight-foreground: #1f2937;
+  --neutral-button-background: #f3f4f6;
+  --neutral-button-background-hover: #d1d5db;
+  --neutral-button-background-active: #9ca3af;
+  --neutral-button-foreground: #1f2937;
+  --focus-outline: #fff;
+  --disabled-opacity: 0.55;
+
   width: 320px;
   margin: 100px auto;
   padding: 20px;
-  background: #222;
+  background: var(--calculator-shell-background);
   border-radius: 15px;
 }
 
@@ -20,8 +36,8 @@ body {
   height: 70px;
   margin-bottom: 15px;
   padding: 15px;
-  background: #111;
-  color: white;
+  background: var(--highlight-background);
+  color: var(--highlight-foreground);
   font-size: 32px;
   text-align: right;
   border-radius: 8px;
@@ -40,10 +56,70 @@ button {
   border-radius: 8px;
   font-size: 22px;
   cursor: pointer;
+  background: var(--neutral-button-background);
+  color: var(--neutral-button-foreground);
+  transition:
+    background-color 120ms ease,
+    transform 120ms ease;
 }
 
-button:hover {
-  opacity: 0.8;
+button:hover:not(:disabled) {
+  background: var(--neutral-button-background-hover);
+}
+
+button:active:not(:disabled) {
+  background: var(--neutral-button-background-active);
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--focus-outline);
+  outline-offset: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: var(--disabled-opacity);
+}
+
+button.digit {
+  background: var(--digit-background);
+  color: var(--digit-foreground);
+}
+
+button.digit:hover:not(:disabled) {
+  background: var(--digit-background-hover);
+}
+
+button.digit:active:not(:disabled) {
+  background: var(--digit-background-active);
+}
+
+button.operator,
+button.equals,
+button.clear,
+button.decimal,
+button.delete {
+  background: var(--highlight-background);
+  color: var(--highlight-foreground);
+}
+
+button.operator:hover:not(:disabled),
+button.equals:hover:not(:disabled),
+button.clear:hover:not(:disabled),
+button.decimal:hover:not(:disabled),
+button.delete:hover:not(:disabled) {
+  background: var(--highlight-background-hover);
+}
+
+button.operator:active:not(:disabled),
+button.equals:active:not(:disabled),
+button.clear:active:not(:disabled),
+button.decimal:active:not(:disabled),
+button.delete:active:not(:disabled) {
+  background: var(--highlight-background-active);
 }
 
 .clear {
