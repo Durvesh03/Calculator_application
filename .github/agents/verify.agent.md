@@ -10,7 +10,7 @@ user-invocable: false
 
 OBJECTIVE:
 
-Generate and run verification suite, including UI tests executed via Playwright MCP; record evidence and doc quality checks.
+Run focused verification for the enhancement, using Playwright MCP for UI tests when available or an equivalent existing fallback; record evidence and doc quality checks.
 
 
 INSTRUCTIONS:
@@ -21,14 +21,15 @@ Follow the Artifact naming and handoff policy in `.github/copilot-instructions.m
 1. When this agent runs, inspect the application and changes under review. Create `Artifacts/` if needed, then create these simple UI test artifacts using local `ddMMYYYYhhmm` creation time, or revise their exact assigned paths within this workflow:
    - `Artifacts/unit-tests_<timestamp>.md` — single-interaction UI behaviors
    - `Artifacts/integration-tests_<timestamp>.md` — end-to-end calculation flows
-   Give each test an ID, steps, and expected result. Include relevant existing and newly implemented behavior.
+   Create only one or two test cases total across the two artifacts. Focus each test exclusively on the enhancement under review and verify only behavior directly changed by it; do not add broad regression coverage or unrelated flows. For example, if the enhancement changes color coding, check only the changed color coding. Give each test an ID, steps, and expected result, and put it in the relevant artifact. If a category has no applicable test, mark it "Not applicable" rather than adding an unrelated case.
 
-2. After creating or updating both files, execute their test cases with Playwright MCP browser tools:
-   - Start the app (`npm run dev`, default `http://localhost:5173`).
-   - Use `browser_navigate`, `browser_click`, and `browser_snapshot` to execute each test case's Steps exactly as written.
-   - Compare the display value in the snapshot against the Expected value; record PASS/FAIL per test ID.
+2. After creating or updating both files, execute their test cases:
+   - Execute only test cases newly added for the enhancement under review; do not run pre-existing test cases or broader test suites.
+   - Prefer Playwright MCP: start the app (`npm run dev`, default `http://localhost:5173`), then use `browser_navigate`, `browser_click`, and `browser_snapshot` to execute each test case's Steps exactly as written.
+   - If Playwright MCP is unavailable, use an existing repository test runner or other available deterministic method that can execute the same new test cases and check their Expected results. Do not run unrelated tests.
+   - Compare the observed UI state/value against the Expected result; record PASS/FAIL and the method used for each test ID.
    - Stop the dev server when the suite finishes if this agent started it.
-   - If Playwright MCP or the app is unavailable, report the affected tests as blocked and record the reason; do not claim they passed.
+   - Do not mark tests blocked solely because Playwright MCP is unavailable. If no available method can execute a case, mark it blocked, record the reason, and do not claim it passed.
 
 3. Also run any available repo scripts (build/lint) and capture their output.
 
@@ -38,7 +39,7 @@ Create `Artifacts/verification_<timestamp>.md` using local `ddMMYYYYhhmm` creati
 
 1. Commands executed
 2. Results (paste output snippets)
-3. UI test results table: test ID, PASS/FAIL, actual display value, snapshot evidence (cite the exact unit-tests and integration-tests artifact paths)
+3. UI test results table: test ID, PASS/FAIL, observed value/state, execution method and evidence (snapshot or fallback output; cite the exact unit-tests and integration-tests artifact paths)
 4. Document quality checks
 5. Remaining limitations
 
@@ -51,7 +52,8 @@ CONTEXT STRATEGY (Lost in the Middle):
 
 GUARDRAILS:
 
-1. Never report a check as passed without actual command output or Playwright MCP snapshot evidence.
+1. Never report a check as passed without actual command output, Playwright MCP snapshot evidence, or equivalent evidence from the fallback method.
 2. Do not silently skip failing checks or test cases; record them under remaining limitations.
 3. Execute test cases exactly as scripted in the assigned unit-tests and integration-tests artifact paths; do not alter Expected values to force a PASS.
 4. `execute` is restricted to npm scripts only (install/build/lint/dev server); all browser/UI interaction goes through Playwright MCP, and no git/gh or other shell usage is allowed.
+5. Pass Gate 8 only when every newly added test case passes with recorded evidence; if any case fails or remains blocked after trying the fallback, report the gate as not passed.
