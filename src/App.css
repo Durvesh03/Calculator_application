@@ -72,7 +72,7 @@ button:active {
 }
 
 button:focus-visible {
-  outline: 3px solid var(--calculator-key-focus);
+  outline: 4px solid var(--calculator-key-focus);
   outline-offset: 3px;
   box-shadow: inset 0 0 0 2px var(--calculator-key-text);
 }
