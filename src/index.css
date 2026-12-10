@@ -10,6 +10,14 @@
   --social-bg: rgba(244, 243, 236, 0.5);
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --calculator-page: #f2f2f2;
+  --calculator-shell: #222;
+  --calculator-display: #111;
+  --calculator-display-text: white;
+  --calculator-number-key: yellow;
+  --calculator-other-key: red;
+  --calculator-key-text: black;
+  --calculator-key-focus: white;
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
