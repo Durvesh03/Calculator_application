@@ -5,14 +5,14 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f2f2f2;
+  background: var(--calculator-page);
 }
 
 .calculator {
   width: 320px;
   margin: 100px auto;
   padding: 20px;
-  background: #222;
+  background: var(--calculator-shell);
   border-radius: 15px;
 }
 
@@ -20,8 +20,8 @@ body {
   height: 70px;
   margin-bottom: 15px;
   padding: 15px;
-  background: #111;
-  color: white;
+  background: var(--calculator-display);
+  color: var(--calculator-display-text);
   font-size: 32px;
   text-align: right;
   border-radius: 8px;
@@ -38,12 +38,43 @@ button {
   height: 60px;
   border: none;
   border-radius: 8px;
+  background: var(--calculator-other-key);
+  color: var(--calculator-key-text);
   font-size: 22px;
   cursor: pointer;
+  transition:
+    box-shadow 120ms ease,
+    transform 120ms ease;
+}
+
+.buttons button:nth-child(4),
+.buttons button:nth-child(5),
+.buttons button:nth-child(6),
+.buttons button:nth-child(8),
+.buttons button:nth-child(9),
+.buttons button:nth-child(10),
+.buttons button:nth-child(12),
+.buttons button:nth-child(13),
+.buttons button:nth-child(14),
+.buttons button:nth-child(16) {
+  background: var(--calculator-number-key);
 }
 
 button:hover {
-  opacity: 0.8;
+  outline: 2px solid var(--calculator-key-focus);
+  outline-offset: 2px;
+  box-shadow: inset 0 0 0 2px var(--calculator-key-text);
+}
+
+button:active {
+  box-shadow: inset 0 0 0 4px var(--calculator-key-text);
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--calculator-key-focus);
+  outline-offset: 3px;
+  box-shadow: inset 0 0 0 2px var(--calculator-key-text);
 }
 
 .clear {
