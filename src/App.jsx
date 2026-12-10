@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./App.css";
+import { calculate } from "./calculator.js";
 
 function App() {
   const [display, setDisplay] = useState("0");
@@ -35,21 +36,6 @@ function App() {
 
     setWaitingForSecondNumber(true);
     setOperator(nextOperator);
-  };
-
-  const calculate = (first, second, operator) => {
-    switch (operator) {
-      case "+":
-        return first + second;
-      case "-":
-        return first - second;
-      case "*":
-        return first * second;
-      case "/":
-        return first / second;
-      default:
-        return NaN;
-    }
   };
 
   const handleEquals = () => {
